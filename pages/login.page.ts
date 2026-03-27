@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from './base.page';
+import { User } from '../interfaces/login';
 
 export class LoginPage extends BasePage {
 
@@ -14,12 +15,12 @@ export class LoginPage extends BasePage {
         this.logInBtn = this.getLocator('[data-test="login-button"]');
     }
 
-    async login(): Promise<void> {
+    async login(user: User): Promise<void> {
         await expect(this.usernameInput).toBeVisible();
         await expect(this.passwordInput).toBeVisible();
 
-        await this.usernameInput.fill('standard_user');
-        await this.passwordInput.fill('secret_sauce');
+        await this.usernameInput.fill(user.username);//'standard_user'
+        await this.passwordInput.fill(user.password);//'secret_sauce'
         await this.logInBtn.click();
     }
 

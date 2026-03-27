@@ -1,8 +1,9 @@
-import { Page, test } from '@playwright/test';
+import { expect, Page, test } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
-import { ProductsPage } from '../pages/products.page';   
+import { ProductsPage } from '../pages/products.page';
 import { CartPage } from '../pages/cart.page';
 import { CheckoutInfoPage } from '../pages/checkoutInfo.page';
+import { USERS, UserType } from '../interfaces/users';
 
 // Declare variables here
 let loginPage: LoginPage;
@@ -20,8 +21,9 @@ test.beforeEach(async ({ page }: { page: Page }) => {
   checkoutInfoPage = new CheckoutInfoPage(page);
 });
 
-test('test', async ()=> {
-  await loginPage.login();
+test('test with standard user', async () => {
+  const user: UserType = 'STANDARD';
+  await loginPage.login(USERS[user]);
   await productsPage.assertProducts();
   await productsPage.addBackPackToCart();
   await productsPage.validateBackPackAddedToCart();
@@ -30,4 +32,9 @@ test('test', async ()=> {
   await cartPage.goToCheckout();
   await checkoutInfoPage.validateCheckoutTitle();
   await productsPage.logOut();
+});
+
+test('test with locked out user', async () => {
+  const user: UserType = 'LOCKED';
+  await loginPage.login(USERS[user]);
 });

@@ -1,4 +1,4 @@
-interface LogIn {
+interface User {
     username: string,
     password: string
 }
