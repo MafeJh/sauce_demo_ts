@@ -4,6 +4,7 @@ import { ProductsPage } from '../pages/products.page';
 import { CartPage } from '../pages/cart.page';
 import { CheckoutInfoPage } from '../pages/checkoutInfo.page';
 import { USERS, UserType } from '../interfaces/users';
+import { PRODUCTS } from '../interfaces/products'
 
 // Declare variables here
 let loginPage: LoginPage;
@@ -28,7 +29,7 @@ test('test with standard user', async () => {
   await productsPage.addBackPackToCart();
   await productsPage.validateBackPackAddedToCart();
   await productsPage.goToCart();
-  await cartPage.validateCartItem();
+  await cartPage.validateCartItem(PRODUCTS.BACKPACK);
   await cartPage.goToCheckout();
   await checkoutInfoPage.validateCheckoutTitle();
   await productsPage.logOut();
