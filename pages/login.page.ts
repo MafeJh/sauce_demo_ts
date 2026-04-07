@@ -2,6 +2,7 @@ import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { User } from '../interfaces/login';
 
+
 export class LoginPage extends BasePage {
 
     private readonly usernameInput: Locator;
@@ -22,6 +23,12 @@ export class LoginPage extends BasePage {
         await this.usernameInput.fill(user.username);//'standard_user'
         await this.passwordInput.fill(user.password);//'secret_sauce'
         await this.logInBtn.click();
+    }
+
+    async validateErrorMessage(expectedMessage: string): Promise<void> {
+        const errorMessage = this.getLocator('h3[data-test="error"]');
+        await expect(errorMessage).toBeVisible();
+        await expect(errorMessage).toHaveText(expectedMessage);
     }
 
 }

@@ -28,8 +28,7 @@ export class CartPage extends BasePage {
         await expect(this.cartItemTitle).toHaveText(product.title);
         await expect(this.cartItemDescription).toHaveText(product.description);
         await expect(this.cartItemPrice).toHaveText(product.price);
-        console.log(this.cartItemQuantity)
-        //await expect(this.cartItemQuantity).toHaveText('product.quantity');
+        await expect(this.cartItemQuantity).toHaveText(product.quantity.toString());
 
     }
 
